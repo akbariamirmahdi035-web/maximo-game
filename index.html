@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#05070d" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>ماکسیمو | MAXIMO</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+<div id="game-stage">
+  <div id="world-canvas"></div>
+
+  <!-- صفحه ورود تک‌لمسی برای قفل افقی + تمام‌صفحه + پخش صدا -->
+  <div id="entry-gate">
+    <div class="gate-bg"></div>
+    <div class="gate-content">
+      <div class="gate-title">MAXIMO</div>
+      <div class="gate-sub">مپ ۸۰۰ متری • سی‌وسه‌پل و زاینده‌رود • برج آزادی و میلاد • پژو ۴۰۵</div>
+      <button class="gate-btn" id="btn-enter-gate">▶ لمس برای ورود به ماکسیمو</button>
+    </div>
+  </div>
+
+  <!-- لودینگ و منوی GTA San Andreas -->
+  <div id="menu-shell">
+    <div class="slides-layer">
+      <div class="slide" id="slide-1"></div>
+      <div class="slide" id="slide-2"></div>
+      <div class="slide" id="slide-3"></div>
+    </div>
+    <div id="flash-overlay"></div>
+    <div class="vignette-layer"></div>
+
+    <div class="top-bar">
+      <div class="credit-pill">ساخته شده توسط امیرمهدی اکبری</div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btn-sound">🔊 صدا</button>
+        <button class="icon-btn" id="btn-fullscreen">⛶</button>
+      </div>
+    </div>
+
+    <div id="loading-ui">
+      <div class="loading-meta">
+        <div class="tip-box" id="tip-box">
+          <span class="tip-label">راهنما:</span>
+          <span id="tip-text">در گوشی‌های ضعیف گرافیک را روی «کم» و در گوشی‌های قوی روی «بالا» بگذارید.</span>
+        </div>
+        <div class="status-right">
+          <span id="load-stage-text">در حال بارگذاری مدل‌ها و بافت‌ها...</span>
+          <span class="percent-text" id="load-percent">0%</span>
+        </div>
+      </div>
+      <div class="gtasa-bar-outer">
+        <div class="gtasa-bar-fill" id="gtasa-bar"></div>
+      </div>
+    </div>
+
+    <div id="main-menu">
+      <button class="btn-play" id="btn-play">▶ شروع بازی</button>
+      <div class="menu-left-panel">
+        <div class="q-title">
+          <span>تنظیم گرافیک:</span>
+          <span class="q-desc" id="q-desc">کیفیت متعادل و روان</span>
+        </div>
+        <div class="quality-group">
+          <button class="q-btn" data-q="low">کم</button>
+          <button class="q-btn active" data-q="med">متوسط</button>
+          <button class="q-btn" data-q="high">بالا (سنگین)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- رابط کاربری مخصوص موبایل -->
+  <div id="game-hud">
+    <div id="look-zone"></div>
+
+    <div id="hud-top-left">
+      <button class="hud-pill" id="btn-pause">⚙️ منو</button>
+      <button class="hud-pill" id="btn-time">☀️ روز</button>
+      <button class="hud-pill" id="btn-cam-mode">🎥 دوربین</button>
+    </div>
+
+    <div id="hud-info-bar">محله ماکسیمو</div>
+
+    <div id="minimap-wrap"><canvas id="minimap" width="160" height="160"></canvas></div>
+    <button id="btn-enter-exit">🚗 سوار شدن به ۴۰۵</button>
+
+    <div id="walk-controls-left"><div id="joy-base"><div id="joy-knob"></div></div></div>
+    <div id="walk-controls-right">
+      <button class="action-circle" id="btn-sprint">🏃<br>دویدن</button>
+      <button class="action-circle" id="btn-crouch">🧎<br>نشستن</button>
+      <button class="action-circle primary" id="btn-jump">⬆<br>پرش</button>
+    </div>
+
+    <div id="drive-controls-left">
+      <button class="steer-btn" id="btn-steer-left">◀</button>
+      <button class="steer-btn" id="btn-steer-right">▶</button>
+    </div>
+    <div id="drive-extra-btns">
+      <button class="hud-pill" id="btn-horn">📢 بوق</button>
+      <button class="hud-pill" id="btn-cockpit">🚘 داخل کابین</button>
+    </div>
+    <div id="drive-controls-right">
+      <button class="pedal-btn" id="btn-reverse">⬇<br>دنده عقب</button>
+      <button class="pedal-btn" id="btn-gas">⬆<br>گاز</button>
+    </div>
+
+    <div id="speedometer">
+      <div id="speed-val">0</div>
+      <div id="speed-unit">KM/H • پژو ۴۰۵</div>
+    </div>
+  </div>
+
+  <div id="pause-modal">
+    <div class="pause-card">
+      <h3>تنظیمات ماکسیمو</h3>
+      <div class="quality-group">
+        <button class="q-btn" data-q="low">کم</button>
+        <button class="q-btn active" data-q="med">متوسط</button>
+        <button class="q-btn" data-q="high">بالا (سنگین)</button>
+      </div>
+      <button class="pause-btn" id="btn-toggle-music-pause">🔊 قطع / وصل صدا</button>
+      <button class="pause-btn" id="btn-reset-pos">📍 بازگشت کنار پژو ۴۰۵</button>
+      <button class="pause-btn gold" id="btn-resume">▶ ادامه بازی</button>
+      <button class="pause-btn" id="btn-back-menu">🏠 منوی اصلی</button>
+    </div>
+  </div>
+
+  <div id="toast-msg"></div>
+</div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
